@@ -1,6 +1,5 @@
 const VALID_USER = "Soulii";
 
-
 const form = document.getElementById("loginForm");
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
@@ -12,11 +11,10 @@ form.addEventListener("submit", (e) => {
   const username = usernameInput.value.trim();
   const password = passwordInput.value;
 
-  
   if (
     (username === VALID_USER && password === "120869") ||
     (username === VALID_USER && password === "126908")
-     ){
+  ) {
     sessionStorage.setItem("soulii_auth", "true");
     form.style.transition = "opacity 0.35s ease, transform 0.35s ease";
     form.style.opacity = "0";
@@ -34,3 +32,4 @@ form.addEventListener("submit", (e) => {
     passwordInput.focus();
   }
 });
+
