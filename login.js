@@ -12,8 +12,8 @@ form.addEventListener("submit", (e) => {
   const password = passwordInput.value;
 
   if (
-    (username === VALID_USER && password === "120869") ||
-    (username === VALID_USER && password === "126908")
+    username === VALID_USER &&
+    (password === "120869" || password === "126908")
   ) {
     sessionStorage.setItem("soulii_auth", "true");
     form.style.transition = "opacity 0.35s ease, transform 0.35s ease";
@@ -26,10 +26,9 @@ form.addEventListener("submit", (e) => {
   } else {
     errorMsg.textContent = "Invalid username or password.";
     form.classList.remove("shake");
-    void form.offsetWidth; // restart animation
+    void form.offsetWidth; // لإعادة تشغيل الأنميشن
     form.classList.add("shake");
     passwordInput.value = "";
     passwordInput.focus();
   }
 });
-
